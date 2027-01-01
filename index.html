@@ -6,6 +6,8 @@
 <title>Leyla Fitness — Coming soon</title>
 <meta name="description" content="Leyla Fitness — a workout and calorie tracking app. Coming soon.">
 <meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -28,16 +30,66 @@
     text-align: center;
   }
   .logo {
-    width: 72px;
-    height: 72px;
-    margin: 0 auto 24px;
-    border-radius: 20px;
+    position: relative;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 28px;
     display: grid;
     place-items: center;
-    background: linear-gradient(135deg, #22c55e, #14b8a6);
-    box-shadow: 0 12px 40px rgba(20, 184, 166, .35);
+    isolation: isolate;
+    animation: float 5s ease-in-out infinite;
   }
-  .logo svg { width: 38px; height: 38px; }
+  .logo .ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 34px;
+    background: conic-gradient(from 0deg, #22c55e, #14b8a6, #0ea5e9, #a3e635, #22c55e);
+    filter: blur(7px);
+    opacity: .7;
+    animation: spin 6s linear infinite;
+    z-index: 0;
+  }
+  .logo .frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 12px 34px rgba(20, 184, 166, .35);
+    z-index: 1;
+  }
+  .logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    animation: breathe 4.5s ease-in-out infinite;
+  }
+  .logo .shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .38) 50%, transparent 62%);
+    transform: translateX(-130%);
+    animation: shine 4.5s ease-in-out infinite;
+  }
+  .logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 26px;
+    z-index: 0;
+    animation: halo 3s ease-out infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  @keyframes shine { 0% { transform: translateX(-130%); } 55%, 100% { transform: translateX(130%); } }
+  @keyframes halo {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .45); }
+    70% { box-shadow: 0 0 0 16px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
   h1 {
     margin: 0 0 12px;
     font-size: clamp(2rem, 8vw, 2.75rem);
@@ -83,18 +135,21 @@
     font-size: .8125rem;
     color: #94a3b8;
   }
-  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .dot, .logo, .logo .ring, .logo img, .logo .shine, .logo::after { animation: none; }
+    .logo .ring { opacity: .45; }
+    .logo .shine { display: none; }
+  }
 </style>
 </head>
 <body>
   <main>
     <div class="logo" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6.5 6.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
-        <path d="M17.5 11.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
-        <path d="M4.5 12.5L9 10h6l4.5 2.5"/>
-        <path d="M6.5 16v2M17.5 6v2"/>
-      </svg>
+      <span class="ring"></span>
+      <span class="frame">
+        <img src="logo.png" alt="" width="512" height="512">
+        <span class="shine"></span>
+      </span>
     </div>
     <h1>Leyla Fitness</h1>
     <p class="tag">Workouts and calorie tracking, made simple. Something good is on its way.</p>
